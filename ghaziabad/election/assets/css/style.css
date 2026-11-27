@@ -826,3 +826,82 @@ main {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Assembly election guide */
+.guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm) var(--spacing-lg);
+  margin-top: var(--spacing-md);
+}
+
+.assembly-guide section[id] {
+  scroll-margin-top: 5rem;
+}
+
+.election-news {
+  list-style: none;
+}
+
+.election-news li {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.election-news time {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.assembly-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: var(--spacing-lg);
+  text-align: left;
+}
+
+.assembly-table th,
+.assembly-table td {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.assembly-table thead {
+  background: var(--bg-secondary);
+}
+
+.assembly-table tbody th {
+  font-weight: 500;
+}
+
+.voter-total {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.voter-steps {
+  padding-left: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+.voter-steps li + li {
+  margin-top: var(--spacing-xs);
+}
+
+@media (max-width: 30rem) {
+  .election-news li {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xs);
+  }
+
+  .nav-list {
+    flex-wrap: wrap;
+  }
+
+  .nav-link {
+    padding-inline: var(--spacing-sm);
+  }
+}
