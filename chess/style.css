@@ -379,6 +379,34 @@ h2 {
   color: var(--muted);
 }
 
+.invite-dialog {
+  min-width: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.invite-qr {
+  margin: 0 0 20px;
+}
+
+.invite-qr canvas {
+  display: block;
+  width: min(225px, 100%);
+  height: auto;
+  margin: 0 auto;
+  border-radius: 10px;
+  image-rendering: pixelated;
+}
+
+.invite-qr figcaption {
+  max-width: 34ch;
+  margin: 12px auto 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
 .promotion-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -436,5 +464,43 @@ h2 {
   .copy-row button,
   .chat-form button {
     width: 100%;
+  }
+}
+
+@media (max-height: 600px) {
+  .invite-dialog .eyebrow {
+    display: none;
+  }
+
+  .invite-qr {
+    margin-bottom: 12px;
+  }
+}
+
+@media (min-width: 540px) and (max-height: 530px) {
+  .invite-dialog:has(.invite-qr:not([hidden])) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+    width: min(580px, 100%);
+    padding: 14px;
+  }
+
+  .invite-qr {
+    grid-area: 1 / 1 / span 4;
+    align-self: center;
+    margin: 0;
+  }
+
+  .invite-qr canvas {
+    width: min(225px, 55vh, 100%);
+  }
+
+  .invite-dialog h2 {
+    align-self: end;
+  }
+
+  .invite-dialog .copy-row {
+    flex-direction: column;
   }
 }

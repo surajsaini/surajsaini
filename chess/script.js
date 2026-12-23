@@ -55,6 +55,8 @@ function cacheElements() {
     "sendChatButton",
     "lobbyOverlay",
     "lobbyStatus",
+    "inviteQr",
+    "inviteQrCode",
     "lobbyInviteLink",
     "copyLobbyButton",
     "lobbyCopyMessage",
@@ -113,7 +115,7 @@ function setupHost() {
     setInviteLinks(state.inviteUrl);
     setConnectionStatus("Waiting for opponent...", "pending");
     showLobby("Waiting for opponent...");
-    appendSystemMessage("Room created. Share the invite link with the black player.");
+    appendSystemMessage("Room created. Invite a friend with the QR code or the link.");
   });
 
   state.peer.on("connection", (incoming) => {
@@ -497,6 +499,36 @@ function setInviteLinks(url) {
 
   els.copyInviteButton.disabled = false;
   els.copyLobbyButton.disabled = false;
+  renderInviteQr(url);
+}
+
+function renderInviteQr(url) {
+  els.inviteQr.hidden = true;
+  try {
+    const qr = new QRCode(0, QRCode.CorrectLevel.M);
+    qr.addData(url);
+    qr.make();
+
+    const modules = qr.getModuleCount();
+    const margin = 4; // Leave a four-module white border for phone cameras.
+    const scale = 10;
+    const canvas = els.inviteQrCode;
+    canvas.width = canvas.height = (modules + 2 * margin) * scale;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#000";
+    for (let row = 0; row < modules; row++) {
+      for (let col = 0; col < modules; col++) {
+        if (qr.isDark(row, col)) {
+          ctx.fillRect((col + margin) * scale, (row + margin) * scale, scale, scale);
+        }
+      }
+    }
+    els.inviteQr.hidden = false;
+  } catch {
+    els.lobbyCopyMessage.textContent = "QR code unavailable. Share the invite link instead.";
+  }
 }
 
 async function copyInviteLink(messageEl) {
