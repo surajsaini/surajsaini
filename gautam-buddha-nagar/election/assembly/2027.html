@@ -12,10 +12,68 @@
     <meta property="og:url" content="https://surajsaini.com/gautam-buddha-nagar/election/assembly/2027.html">
     <link rel="stylesheet" href="../assets/css/style.css">
     <style>
-        @media (max-width: 30rem) {
-            .assembly-table { font-size: 0.9375rem; }
-            .assembly-table th, .assembly-table td { padding-inline: var(--spacing-xs); }
-            #candidates th[scope="row"] { white-space: nowrap; }
+        .mobile-label { display: none; }
+
+        @media (width > 42rem) {
+            #candidates th[scope="row"], #candidates td:last-child { white-space: nowrap; }
+        }
+
+        @media screen and (max-width: 42rem) {
+            .assembly-table, .assembly-table tbody, .assembly-table tfoot { display: block; }
+
+            /* Keep the column headings available to screen readers. */
+            .assembly-table thead {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+            .assembly-table :is(tbody, tfoot) tr {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                margin-bottom: 0.75rem;
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-lg);
+            }
+            .assembly-table th[scope="row"] {
+                grid-column: 1 / -1;
+                background: var(--bg-secondary);
+                border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+                font-weight: 600;
+            }
+            .assembly-table td {
+                border: 0;
+                overflow-wrap: anywhere;
+                text-align: left;
+            }
+            .mobile-label {
+                display: block;
+                font-size: 0.875rem;
+                font-weight: 600;
+                color: var(--text-secondary);
+            }
+            #candidates th[scope="row"] { padding: 0; }
+            #candidates th a {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                min-height: 44px;
+                padding: var(--spacing-sm) var(--spacing-md);
+                border-radius: inherit;
+            }
+            #candidates th a::after { content: "\2192" / ""; }
+            #candidates td + td { border-top: 1px solid var(--border-color); }
+            #voters :is(tbody, tfoot) tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            #voters td {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding-inline: 0.75rem;
+            }
+            #voters td + td { border-inline-start: 1px solid var(--border-color); }
+            #voters tfoot tr { border-color: var(--accent-primary); }
         }
     </style>
     <script defer src="../assets/js/main.js"></script>
@@ -27,7 +85,7 @@
       "url": "https://surajsaini.com/gautam-buddha-nagar/election/assembly/2027.html",
       "description": "Check 2027 election dates, local news, candidates and party in-charges for Noida, Dadri and Jewar. See voter counts and how to check your application.",
       "inLanguage": "en-IN",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-30",
       "spatialCoverage": {
         "@type": "Place",
         "name": "Gautam Buddha Nagar, Uttar Pradesh, India"
@@ -87,7 +145,7 @@
         <div class="container assembly-guide">
             <header class="section-header">
                 <h1 class="section-title">Gautam Buddha Nagar Assembly Election 2027</h1>
-                <p class="section-description">Noida, Dadri and Jewar, Uttar Pradesh &middot; Updated <time datetime="2026-12-23">23 December 2026</time></p>
+                <p class="section-description">Noida, Dadri and Jewar, Uttar Pradesh &middot; Updated <time datetime="2026-12-30">30 December 2026</time></p>
                 <nav class="guide-links" aria-label="On this page">
                     <a href="#dates">Dates</a>
                     <a href="#news">News</a>
@@ -108,27 +166,27 @@
             <section class="section" id="news" aria-labelledby="news-heading">
                 <h2 id="news-heading">Gautam Buddha Nagar election news</h2>
                 <ul class="election-news">
+                    <li><time datetime="2026-12-30">30 Dec 2026</time><span>Navbharat Times reported that Dadri candidate Rohit Sharma had recently returned to the BSP from Congress.</span></li>
+                    <li><time datetime="2026-12-30">30 Dec 2026</time><span>Akhilesh Yadav and Priyanka Gandhi Vadra held a third round of seat-sharing talks for the Samajwadi Party and Congress.</span></li>
+                    <li><time datetime="2026-12-28">28 Dec 2026</time><span>The Bahujan Samaj Party (BSP) named Rohit Sharma Aichhar for Dadri in its fifth list of candidates.</span></li>
+                    <li><time datetime="2026-12-28">28 Dec 2026</time><span>Uttar Pradesh asked Delhi and neighbouring states to help check for voters registered in more than one state.</span></li>
+                    <li><time datetime="2026-12-25">25 Dec 2026</time><span>The Times of India reported a review of pending voter applications at the Sector 94 and Sadar tehsil control centres.</span></li>
+                    <li><time datetime="2026-12-24">24 Dec 2026</time><span>The Times of India reported doorstep voter checks at AWHO and Eldeco Mystic Greens in Greater Noida.</span></li>
                     <li><time datetime="2026-12-23">23 Dec 2026</time><span>Hindustan Times reported that officials will check all 766 polling centres for space and basic facilities.</span></li>
                     <li><time datetime="2026-12-23">23 Dec 2026</time><span>Congress leader Jaichand Chaudhary sought the party's ticket for Dadri.</span></li>
-                    <li><time datetime="2026-12-22">22 Dec 2026</time><span>Samajwadi Party chief Akhilesh Yadav and Congress leader Priyanka Gandhi Vadra held seat-sharing talks.</span></li>
                     <li><time datetime="2026-12-21">21 Dec 2026</time><span>Pawan Sharma, Ramkumar Tanwar and Nikhil Singhal sought the Congress ticket for Noida.</span></li>
-                    <li><time datetime="2026-12-20">20 Dec 2026</time><span>The district reported 1,500 electoral literacy clubs for students, with 500 in each constituency.</span></li>
-                    <li><time datetime="2026-12-19">19 Dec 2026</time><span>Officials said residents who missed the 16 December deadline could still apply to register.</span></li>
-                    <li><time datetime="2026-12-18">18 Dec 2026</time><span>Voter awareness vans left Greater Noida to show residents how voting machines and paper audit slips work.</span></li>
-                    <li><time datetime="2026-12-17">17 Dec 2026</time><span>The BJP began collecting local suggestions for its Uttar Pradesh manifesto, with submissions open until 5 January.</span></li>
                     <li><time datetime="2026-12-16">16 Dec 2026</time><span>The Bahujan Samaj Party (BSP) named Satveer Nagar for Jewar in its first list of 25 candidates.</span></li>
-                    <li><time datetime="2026-12-16">16 Dec 2026</time><span>The district received 1,39,194 applications for additions, deletions and changes to the voter list during the revision.</span></li>
                 </ul>
             </section>
             <section class="section" id="candidates" aria-labelledby="candidate-heading">
                 <h2 id="candidate-heading">2027 candidates and party in-charges</h2>
-                <p>TBA means no party candidate could be verified for that seat by <time datetime="2026-12-23">23 December 2026</time>. Party in-charges coordinate local work. Their appointments are separate from candidate announcements.</p>
+                <p>TBA means we could not verify a candidate announcement for that seat as of <time datetime="2026-12-30">30 December 2026</time>. Party in-charges coordinate local work. Their appointments are separate from candidate announcements.</p>
                 <table class="assembly-table" aria-labelledby="candidate-heading">
                     <thead><tr><th scope="col">Seat</th><th scope="col">Announced candidate</th><th scope="col">Party in&#8209;charges</th></tr></thead>
                     <tbody>
-                        <tr><th scope="row"><a href="noida.html">61 &middot; Noida</a></th><td>TBA</td><td>Himanshu Mittal (BJP)<br>Mukesh Sharma (SP)</td></tr>
-                        <tr><th scope="row"><a href="dadri.html">62 &middot; Dadri</a></th><td>TBA</td><td>Gopal Agrawal (BJP)</td></tr>
-                        <tr><th scope="row"><a href="jewar.html">63 &middot; Jewar</a></th><td>Satveer Nagar (BSP)</td><td>Munshi Lal Gautam (BJP)</td></tr>
+                        <tr><th scope="row"><a href="noida.html">61 &middot; Noida</a></th><td><span class="mobile-label" aria-hidden="true">Announced candidate</span>TBA</td><td><span class="mobile-label" aria-hidden="true">Party in-charges</span>Himanshu Mittal (BJP)<br>Mukesh Sharma (SP)</td></tr>
+                        <tr><th scope="row"><a href="dadri.html">62 &middot; Dadri</a></th><td><span class="mobile-label" aria-hidden="true">Announced candidate</span>Rohit Sharma Aichhar (BSP)</td><td><span class="mobile-label" aria-hidden="true">Party in-charges</span>Gopal Agrawal (BJP)</td></tr>
+                        <tr><th scope="row"><a href="jewar.html">63 &middot; Jewar</a></th><td><span class="mobile-label" aria-hidden="true">Announced candidate</span>Satveer Nagar (BSP)</td><td><span class="mobile-label" aria-hidden="true">Party in-charges</span>Munshi Lal Gautam (BJP)</td></tr>
                     </tbody>
                 </table>
                 <p>Election officials will publish the final list of candidates after the withdrawal deadline.</p>
@@ -144,14 +202,14 @@
                 <table class="assembly-table" aria-labelledby="voter-count">
                     <thead><tr><th scope="col">Constituency</th><th scope="col" class="voter-total">Voters on draft roll</th><th scope="col" class="voter-total">Form 6 applications</th></tr></thead>
                     <tbody>
-                        <tr><th scope="row">Noida</th><td class="voter-total">5,93,236</td><td class="voter-total">45,300</td></tr>
-                        <tr><th scope="row">Dadri</th><td class="voter-total">6,17,352</td><td class="voter-total">40,083</td></tr>
-                        <tr><th scope="row">Jewar</th><td class="voter-total">3,16,840</td><td class="voter-total">16,659</td></tr>
+                        <tr><th scope="row">Noida</th><td class="voter-total"><span class="mobile-label" aria-hidden="true">Draft roll</span>5,93,236</td><td class="voter-total"><span class="mobile-label" aria-hidden="true">Form 6 requests</span>45,300</td></tr>
+                        <tr><th scope="row">Dadri</th><td class="voter-total"><span class="mobile-label" aria-hidden="true">Draft roll</span>6,17,352</td><td class="voter-total"><span class="mobile-label" aria-hidden="true">Form 6 requests</span>40,083</td></tr>
+                        <tr><th scope="row">Jewar</th><td class="voter-total"><span class="mobile-label" aria-hidden="true">Draft roll</span>3,16,840</td><td class="voter-total"><span class="mobile-label" aria-hidden="true">Form 6 requests</span>16,659</td></tr>
                     </tbody>
-                    <tfoot><tr><th scope="row">Total</th><td class="voter-total"><strong>15,27,428</strong></td><td class="voter-total"><strong>1,02,042</strong></td></tr></tfoot>
+                    <tfoot><tr><th scope="row">Total</th><td class="voter-total"><span class="mobile-label" aria-hidden="true">Draft roll</span><strong>15,27,428</strong></td><td class="voter-total"><span class="mobile-label" aria-hidden="true">Form 6 requests</span><strong>1,02,042</strong></td></tr></tfoot>
                 </table>
                 <h3>When will the final voter list be published?</h3>
-                <p>The deadline for claims and objections was <time datetime="2026-12-16">16 December 2026</time>. Officials have until <time datetime="2026-12-28">28 December 2026</time> to resolve them. The final voter list is due on <strong><time datetime="2027-01-04">4 January 2027</time></strong>.</p>
+                <p>The final voter list is due on <strong><time datetime="2027-01-04">4 January 2027</time></strong>. The deadline to file claims and objections was <time datetime="2026-12-16">16 December 2026</time>. Officials had until <time datetime="2026-12-28">28 December 2026</time> to decide them.</p>
                 <p>You can still apply to register. District officials said they will process applications filed after 16 December once they publish the final roll.</p>
                 <h3 id="check-voter-list">How do I check my name on the voter list?</h3>
                 <ol class="voter-steps">

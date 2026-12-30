@@ -12,10 +12,68 @@
     <meta property="og:url" content="https://surajsaini.com/ghaziabad/election/assembly/2027.html">
     <link rel="stylesheet" href="../assets/css/style.css">
     <style>
-        @media (max-width: 30rem) {
-            .assembly-table { font-size: 0.9375rem; }
-            .assembly-table th, .assembly-table td { padding-inline: var(--spacing-xs); }
-            #candidates td div + div { margin-top: var(--spacing-sm); }
+        .mobile-label { display: none; }
+
+        @media (width > 42rem) {
+            #candidates th[scope="row"], #candidates td:last-child { white-space: nowrap; }
+        }
+
+        @media screen and (max-width: 42rem) {
+            .assembly-table, .assembly-table tbody, .assembly-table tfoot { display: block; }
+
+            /* Keep the column headings available to screen readers. */
+            .assembly-table thead {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+            .assembly-table :is(tbody, tfoot) tr {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                margin-bottom: 0.75rem;
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-lg);
+            }
+            .assembly-table th[scope="row"] {
+                grid-column: 1 / -1;
+                background: var(--bg-secondary);
+                border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+                font-weight: 600;
+            }
+            .assembly-table td {
+                border: 0;
+                overflow-wrap: anywhere;
+                text-align: left;
+            }
+            .mobile-label {
+                display: block;
+                font-size: 0.875rem;
+                font-weight: 600;
+                color: var(--text-secondary);
+            }
+            #candidates th[scope="row"] { padding: 0; }
+            #candidates th a {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                min-height: 44px;
+                padding: var(--spacing-sm) var(--spacing-md);
+                border-radius: inherit;
+            }
+            #candidates th a::after { content: "\2192" / ""; }
+            #candidates td + td { border-top: 1px solid var(--border-color); }
+            #voters :is(tbody, tfoot) tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            #voters td {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding-inline: 0.75rem;
+            }
+            #voters td + td { border-inline-start: 1px solid var(--border-color); }
+            #voters tfoot tr { border-color: var(--accent-primary); }
         }
     </style>
     <script type="application/ld+json">
@@ -25,7 +83,7 @@
         "name": "Ghaziabad Assembly Election 2027",
         "url": "https://surajsaini.com/ghaziabad/election/assembly/2027.html",
         "inLanguage": "en-IN",
-        "dateModified": "2026-12-23",
+        "dateModified": "2026-12-30",
         "spatialCoverage": {"@type": "Place", "name": "Ghaziabad, Uttar Pradesh, India"},
         "breadcrumb": {
             "@type": "BreadcrumbList",
@@ -70,7 +128,7 @@
         <div class="container assembly-guide">
             <header class="section-header">
                 <h1 class="section-title">Ghaziabad Assembly Election 2027</h1>
-                <p class="section-description">Uttar Pradesh Vidhan Sabha election &middot; Updated <time datetime="2026-12-23">23 December 2026</time></p>
+                <p class="section-description">Uttar Pradesh Vidhan Sabha election &middot; Updated <time datetime="2026-12-30">30 December 2026</time></p>
                 <nav class="guide-links" aria-label="On this page">
                     <a href="#dates">Dates</a>
                     <a href="#news">News</a>
@@ -93,33 +151,33 @@
             <section class="section" id="news" aria-labelledby="news-heading">
                 <h2 id="news-heading">Ghaziabad election news</h2>
                 <ul class="election-news">
+                    <li><time datetime="2026-12-30">30 Dec 2026</time><span>Amar Ujala reported that the BJP plans to bring its Jan Ashirwad Yatra to Loni on 3 January.</span></li>
+                    <li><time datetime="2026-12-30">30 Dec 2026</time><span>Akhilesh Yadav and Priyanka Gandhi Vadra held a third round of seat-sharing talks for the Samajwadi Party and Congress.</span></li>
+                    <li><time datetime="2026-12-29">29 Dec 2026</time><span>UP's chief electoral officer set 11 January as the target to finish checking and correcting duplicate voter entries.</span></li>
+                    <li><time datetime="2026-12-28">28 Dec 2026</time><span>The Bahujan Samaj Party (BSP) named 15 candidates in its fifth list, none for Ghaziabad district.</span></li>
+                    <li><time datetime="2026-12-28">28 Dec 2026</time><span>Ghaziabad officials visited a 102-year-old resident at home to verify her voter registration application.</span></li>
+                    <li><time datetime="2026-12-27">27 Dec 2026</time><span>The district plans voter awareness sessions in housing societies and schools to encourage turnout.</span></li>
+                    <li><time datetime="2026-12-26">26 Dec 2026</time><span>Ghaziabad officials said they were checking possible duplicate voter entries flagged by the Samajwadi Party.</span></li>
+                    <li><time datetime="2026-12-26">26 Dec 2026</time><span>The district ordered notices for 26 officials who missed election training for sector magistrates in Mohan Nagar.</span></li>
                     <li><time datetime="2026-12-23">23 Dec 2026</time><span>Dainik Jagran reported changes to eight polling centres because of school closures and unsafe buildings.</span></li>
                     <li><time datetime="2026-12-23">23 Dec 2026</time><span>Amar Ujala reported that Congress received ticket applications for all five Ghaziabad seats from 20 to 22 December.</span></li>
-                    <li><time datetime="2026-12-22">22 Dec 2026</time><span>Ghaziabad set the rate for hiring a campaign loudspeaker at &#8377;1,800 per day for election expense reports.</span></li>
-                    <li><time datetime="2026-12-22">22 Dec 2026</time><span>Ghaziabad police reviewed security arrangements at 865 polling centres.</span></li>
-                    <li><time datetime="2026-12-21">21 Dec 2026</time><span>District officials inspected the proposed vote-counting centre in Govindpuram.</span></li>
-                    <li><time datetime="2026-12-20">20 Dec 2026</time><span>Hindustan Times reported that officials were checking 3,32,059 requests to add, remove or update voter list entries.</span></li>
-                    <li><time datetime="2026-12-18">18 Dec 2026</time><span>UP's chief electoral officer said the Election Commission may visit the state after 7 January to review poll preparations.</span></li>
-                    <li><time datetime="2026-12-18">18 Dec 2026</time><span>The BJP invited Ghaziabad residents to suggest priorities for its 2027 Uttar Pradesh manifesto.</span></li>
-                    <li><time datetime="2026-12-11">11 Dec 2026</time><span>The Samajwadi Party appointed Amarpal Sharma to coordinate its voter list work in Sahibabad.</span></li>
-                    <li><time datetime="2026-12-10">10 Dec 2026</time><span>Yashri TV reported that Rashtriya Adhikar Morcha named candidates for Sahibabad and Ghaziabad.</span></li>
                 </ul>
             </section>
 
             <section class="section" id="candidates" aria-labelledby="candidates-heading">
                 <h2 id="candidates-heading">2027 candidates and party in-charges</h2>
-                <p>TBA means no party candidate could be verified for that seat by <time datetime="2026-12-23">23 December 2026</time>. Party in-charges coordinate local work. Their appointments are separate from candidate announcements.</p>
+                <p>TBA means we could not verify a candidate announcement for that seat as of <time datetime="2026-12-30">30 December 2026</time>. Party in-charges coordinate local work. Their appointments are separate from candidate announcements.</p>
                 <table class="assembly-table" aria-labelledby="candidates-heading">
                     <thead><tr><th scope="col">Seat</th><th scope="col">Announced candidate</th><th scope="col">Party in&#8209;charges</th></tr></thead>
                     <tbody>
-                        <tr><th scope="row"><a href="loni.html">53 · Loni</a></th><td>TBA</td><td><div>Surajpal Gurjar (BJP)</div><div>Anil Kasana (SP)</div></td></tr>
-                        <tr><th scope="row"><a href="muradnagar.html">54 · Muradnagar</a></th><td>TBA</td><td>Naresh Tomar (BJP)</td></tr>
-                        <tr><th scope="row"><a href="sahibabad.html">55 · Sahibabad</a></th><td>Saurabh Dubey (Rashtriya Adhikar Morcha)</td><td><div>Anil Shishodia (BJP)</div><div>Amarpal Sharma (SP)</div></td></tr>
-                        <tr><th scope="row"><a href="ghaziabad.html">56 · Ghaziabad</a></th><td>Vishnudeep Garg (Rashtriya Adhikar Morcha)</td><td><div>Meenakshi Bharala (BJP)</div><div>Abhishek Garg (SP)</div></td></tr>
-                        <tr><th scope="row"><a href="modinagar.html">57 · Modinagar</a></th><td>TBA</td><td>Govind Chaudhary (BJP)</td></tr>
+                        <tr><th scope="row"><a href="loni.html">53 · Loni</a></th><td><span class="mobile-label" aria-hidden="true">Announced candidate</span>TBA</td><td><span class="mobile-label" aria-hidden="true">Party in-charges</span><div>Surajpal Gurjar (BJP)</div><div>Anil Kasana (SP)</div></td></tr>
+                        <tr><th scope="row"><a href="muradnagar.html">54 · Muradnagar</a></th><td><span class="mobile-label" aria-hidden="true">Announced candidate</span>TBA</td><td><span class="mobile-label" aria-hidden="true">Party in-charges</span>Naresh Tomar (BJP)</td></tr>
+                        <tr><th scope="row"><a href="sahibabad.html">55 · Sahibabad</a></th><td><span class="mobile-label" aria-hidden="true">Announced candidate</span>Saurabh Dubey (Rashtriya Adhikar Morcha)</td><td><span class="mobile-label" aria-hidden="true">Party in-charges</span><div>Anil Shishodia (BJP)</div><div>Amarpal Sharma (SP)</div></td></tr>
+                        <tr><th scope="row"><a href="ghaziabad.html">56 · Ghaziabad</a></th><td><span class="mobile-label" aria-hidden="true">Announced candidate</span>Vishnudeep Garg (Rashtriya Adhikar Morcha)</td><td><span class="mobile-label" aria-hidden="true">Party in-charges</span><div>Meenakshi Bharala (BJP)</div><div>Abhishek Garg (SP)</div></td></tr>
+                        <tr><th scope="row"><a href="modinagar.html">57 · Modinagar</a></th><td><span class="mobile-label" aria-hidden="true">Announced candidate</span>TBA</td><td><span class="mobile-label" aria-hidden="true">Party in-charges</span>Govind Chaudhary (BJP)</td></tr>
                     </tbody>
                 </table>
-                <p>Election officials will publish the final list of candidates after the withdrawal deadline.</p>
+                <p>Yashri TV reported the two Rashtriya Adhikar Morcha announcements on <time datetime="2026-12-10">10 December 2026</time>. Election officials will publish the final list of candidates after the withdrawal deadline.</p>
             </section>
 
             <section class="section" id="results" aria-labelledby="results-heading">
@@ -134,16 +192,16 @@
                 <table class="assembly-table" aria-labelledby="voter-count">
                     <thead><tr><th scope="col">Constituency</th><th scope="col" class="voter-total">Voters on draft roll</th><th scope="col" class="voter-total">Form 6 applications</th></tr></thead>
                     <tbody>
-                        <tr><th scope="row">Loni</th><td class="voter-total">4,63,236</td><td class="voter-total">53,656</td></tr>
-                        <tr><th scope="row">Muradnagar</th><td class="voter-total">3,99,191</td><td class="voter-total">42,086</td></tr>
-                        <tr><th scope="row">Sahibabad</th><td class="voter-total">7,48,933</td><td class="voter-total">1,01,213</td></tr>
-                        <tr><th scope="row">Ghaziabad</th><td class="voter-total">4,00,126</td><td class="voter-total">43,061</td></tr>
-                        <tr><th scope="row">Modinagar</th><td class="voter-total">3,13,262</td><td class="voter-total">26,813</td></tr>
+                        <tr><th scope="row">Loni</th><td class="voter-total"><span class="mobile-label" aria-hidden="true">Draft roll</span>4,63,236</td><td class="voter-total"><span class="mobile-label" aria-hidden="true">Form 6 requests</span>53,656</td></tr>
+                        <tr><th scope="row">Muradnagar</th><td class="voter-total"><span class="mobile-label" aria-hidden="true">Draft roll</span>3,99,191</td><td class="voter-total"><span class="mobile-label" aria-hidden="true">Form 6 requests</span>42,086</td></tr>
+                        <tr><th scope="row">Sahibabad</th><td class="voter-total"><span class="mobile-label" aria-hidden="true">Draft roll</span>7,48,933</td><td class="voter-total"><span class="mobile-label" aria-hidden="true">Form 6 requests</span>1,01,213</td></tr>
+                        <tr><th scope="row">Ghaziabad</th><td class="voter-total"><span class="mobile-label" aria-hidden="true">Draft roll</span>4,00,126</td><td class="voter-total"><span class="mobile-label" aria-hidden="true">Form 6 requests</span>43,061</td></tr>
+                        <tr><th scope="row">Modinagar</th><td class="voter-total"><span class="mobile-label" aria-hidden="true">Draft roll</span>3,13,262</td><td class="voter-total"><span class="mobile-label" aria-hidden="true">Form 6 requests</span>26,813</td></tr>
                     </tbody>
-                    <tfoot><tr><th scope="row">Total</th><td class="voter-total"><strong>23,24,748</strong></td><td class="voter-total"><strong>2,66,829</strong></td></tr></tfoot>
+                    <tfoot><tr><th scope="row">Total</th><td class="voter-total"><span class="mobile-label" aria-hidden="true">Draft roll</span><strong>23,24,748</strong></td><td class="voter-total"><span class="mobile-label" aria-hidden="true">Form 6 requests</span><strong>2,66,829</strong></td></tr></tfoot>
                 </table>
                 <h3>When will the final voter list be published?</h3>
-                <p>The deadline for claims and objections was <time datetime="2026-12-16">16 December 2026</time>. Officials have until <time datetime="2026-12-28">28 December 2026</time> to resolve them. The final voter list is due on <strong><time datetime="2027-01-04">4 January 2027</time></strong>.</p>
+                <p>The final voter list is due on <strong><time datetime="2027-01-04">4 January 2027</time></strong>. The deadline to file claims and objections was <time datetime="2026-12-16">16 December 2026</time>. Officials had until <time datetime="2026-12-28">28 December 2026</time> to decide them.</p>
                 <h3 id="check-voter-list">How do I check my name on the voter list?</h3>
                 <ol class="voter-steps">
                     <li>Open the Election Commission of India's Voters' Services Portal and choose <strong>Search Your Name in Voter List</strong>. You can also search in the ECINET app.</li>
